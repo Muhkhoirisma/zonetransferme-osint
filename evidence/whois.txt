@@ -1,0 +1,20 @@
+Domain Name: zonetransfer.me
+Registry Domain ID: REDACTED
+Registrar WHOIS Server: domains.meshdigital.com
+Registrar URL: http://www.domainbox.com
+Updated Date: 2026-08-11T18:57:55Z
+Creation Date: 2011-12-27T15:34:08Z
+Registry Expiry Date: 2028-12-27T15:34:08Z
+Registrar: Mesh Digital Limited
+Registrar IANA ID: 1390
+Registrar Abuse Contact Email: abuse@domainbox.com
+Registrar Abuse Contact Phone: +1.8779770099
+Domain Status: clientDeleteProhibited
+Domain Status: clientRenewProhibited
+Domain Status: clientTransferProhibited
+Domain Status: clientUpdateProhibited
+Registrant Organization: Domains By Proxy, LLC
+Registrant Country: US
+Name Server: nsztm2.digi.ninja
+Name Server: nsztm1.digi.ninja
+DNSSEC: unsigned
