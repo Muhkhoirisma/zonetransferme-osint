@@ -1,0 +1,20 @@
+; <<>> DiG 9.18.39 <<>> axfr @nsztm1.digi.ninja zonetransfer.me
+zonetransfer.me. 7200 IN SOA nsztm1.digi.ninja. robin.digi.ninja. 2019100801 172800 900 1209600 3600
+zonetransfer.me. 7200 IN A 167.172.5.31
+zonetransfer.me. 7200 IN NS nsztm1.digi.ninja.
+zonetransfer.me. 7200 IN NS nsztm2.digi.ninja.
+contact.zonetransfer.me. 2592000 IN TXT "Remember to call or email Pippa on +44 123 4567890 or pippa@zonetransfer.me when making DNS changes"
+dc-office.zonetransfer.me. 7200 IN A 143.228.181.132
+vpn.zonetransfer.me. 4000 IN A 174.36.59.154
+owa.zonetransfer.me. 7200 IN A 207.46.197.32
+office.zonetransfer.me. 7200 IN A 4.23.39.254
+sqli.zonetransfer.me. 300 IN TXT "' or 1=1 --"
+xss.zonetransfer.me. 300 IN TXT "'><script>alert('Boo')</script>"
+sshock.zonetransfer.me. 7200 IN TXT "() { :]}; echo ShellShocked"
+cmdexec.zonetransfer.me. 300 IN TXT "; ls"
+staging.zonetransfer.me. 7200 IN CNAME www.sydneyoperahouse.com.
+testing.zonetransfer.me. 301 IN CNAME www.zonetransfer.me.
+HINFO "Casio fx-700G" "Windows XP"
+LOC 53 20 56.558 N 1 38 33.526 W 0.00m 1m 10000m 10m
+CERT PKIX ...
+;; XFR size: 53 records (messages 1, bytes 3409)
