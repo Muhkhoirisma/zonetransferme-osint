@@ -10,7 +10,7 @@
 - DNS Zone Transfer (`dig axfr`)
 - Reverse DNS (`dig -x`)
 - Whois netblock (ARIN)
-- Certificate Transparency (`crt.sh`) — gagal, error parsing JSON
+- Certificate Transparency (`crt.sh`) — berhasil setelah retry
 
 ## 3. Temuan
 
@@ -56,10 +56,17 @@ Hasil cocok dengan record AXFR — record masih aktif di DNS.
 
 Reverse DNS untuk `4.23.39.254` kosong (tidak ada PTR record).
 
-### 3.5 Certificate Transparency (crt.sh)
+### 3.5 Certificate Transparency (crt.sh) — Percobaan Pertama
 - Perintah: `curl -s "https://crt.sh/?q=%25.zonetransfer.me&output=json" | jq -r '.[].name_value' | sort -u`
 - Hasil: gagal, `jq: parse error: Invalid numeric literal at line 1, column 7`
-- Interpretasi: `crt.sh` mengembalikan HTML/body kosong, bukan JSON; kemungkinan server sedang sibuk atau rate-limited. Perlu retry atau alternatif.
+- Interpretasi: `crt.sh` mengembalikan HTML/body kosong, bukan JSON; kemungkinan server sedang sibuk atau rate-limited.
+
+### 3.6 Certificate Transparency (crt.sh) — Retry
+- Perintah: script retry dengan header `Accept: application/json`, maksimal 5 attempt
+- Hasil: berhasil pada attempt 1
+- Subdomain ditemukan: `www.zonetransfer.me`, `zonetransfer.me`
+- Perbandingan dengan AXFR: CT log hanya mencatat apex + www (sertifikat publik). Subdomain internal (`dc-office`, `vpn`, `owa`, dll.) tidak muncul karena tidak memiliki sertifikat SSL publik.
+- Interpretasi: CT log dan AXFR saling melengkapi. AXFR memberi peta lengkap jika terbuka; CT log memberi petunjuk subdomain yang pernah punya sertifikat publik ketika AXFR tertutup.
 
 ## 4. Penilaian
 - `zonetransfer.me` bukan domain mencurigakan; ini domain pelatihan yang sengaja mengaktifkan AXFR.
@@ -69,14 +76,15 @@ Reverse DNS untuk `4.23.39.254` kosong (tidak ada PTR record).
 
 ## 5. Keterbatasan
 - Data domain adalah data pelatihan, bukan produksi nyata.
-- `crt.sh` gagal, sehingga subdomain dari CT log belum terverifikasi.
 - Tidak dilakukan pemindaian aktif terhadap IP yang ditemukan (sesuai batasan legal).
 - Reverse DNS hanya dicek untuk `4.23.39.254`; `vpn` dan `owa` belum dicek.
+- `crt.sh` hanya menangkap sertifikat publik (apex + www); subdomain internal tidak terlihat di CT log.
 
 ## 6. Pelajaran
 - Zone transfer membocorkan seluruh zone file, termasuk record yang seharusnya internal.
 - Whois netblock membantu atribusi IP ke penyedia cloud, tetapi tidak selalu menunjukkan pemilik akhir.
-- `crt.sh` bisa gagal dan perlu retry/alternatif; jangan langsung menyimpulkan "tidak ada data".
+- `crt.sh` bisa gagal sementara dan perlu retry/alternatif; jangan langsung menyimpulkan "tidak ada data".
+- CT log dan AXFR saling melengkapi: AXFR untuk peta lengkap, CT log untuk subdomain bersertifikat publik.
 - Pemisahan fakta vs interpretasi penting dalam dokumentasi OSINT.
 
 > Disclaimer: This observation is for educational/OSINT practice only. No active scanning was performed against non-authorized systems.
