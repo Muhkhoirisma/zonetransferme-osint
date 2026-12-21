@@ -1,0 +1,6 @@
+Command: retry script with Accept: application/json (max 5 attempts)
+Attempt 1: success
+Result:
+www.zonetransfer.me
+zonetransfer.me
+Total subdomains: 2
