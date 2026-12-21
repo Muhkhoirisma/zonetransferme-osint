@@ -1,0 +1,3 @@
+Command: curl -s "https://crt.sh/?q=%25.zonetransfer.me&output=json" | jq -r '.[].name_value' | sort -u
+Error: jq: parse error: Invalid numeric literal at line 1, column 7
+Interpretation: crt.sh returned HTML or empty body, not JSON.
